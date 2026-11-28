@@ -23,6 +23,19 @@ function copyFileEnsure(src, dst) {
   fs.copyFileSync(src, dst);
 }
 
+function copyDirRecursive(srcDir, dstDir) {
+  fs.mkdirSync(dstDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const srcPath = path.join(srcDir, entry.name);
+    const dstPath = path.join(dstDir, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, dstPath);
+    } else {
+      copyFileEnsure(srcPath, dstPath);
+    }
+  }
+}
+
 /**
  * 安装 farsight 插件到全局插件目录。
  * @param {string} [targetDir]
@@ -31,6 +44,9 @@ export function installFarsight(targetDir = parseTarget(process.argv.slice(2))) 
   copyFileEnsure(path.join(REPO_ROOT, 'plugin.json'), path.join(targetDir, 'plugin.json'));
   copyFileEnsure(path.join(REPO_ROOT, 'README.md'), path.join(targetDir, 'README.md'));
   copyFileEnsure(path.join(REPO_ROOT, 'rules', 'AGENTS.md'), path.join(targetDir, 'rules', 'AGENTS.md'));
+  if (fs.existsSync(path.join(REPO_ROOT, 'assets'))) {
+    copyDirRecursive(path.join(REPO_ROOT, 'assets'), path.join(targetDir, 'assets'));
+  }
   return targetDir;
 }
 
