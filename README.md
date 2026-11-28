@@ -1,6 +1,15 @@
-# 远视主义 · Farsight
+<div align="center">
+  <img src="./assets/logo.png" width="140" alt="远视主义 · Farsight" />
+  <h1>远视主义 · Farsight</h1>
+  <p>Google Antigravity 轻量全局协作规则插件：小步快跑，但顺手留门</p>
+  <p>
+    <img src="https://img.shields.io/badge/version-v0.1.0-blue?style=flat-square" alt="version" />
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license" />
+    <img src="https://img.shields.io/badge/deps-zero-purple?style=flat-square" alt="zero-deps" />
+  </p>
+</div>
 
-一个轻量的 **Google Antigravity** 全局规则插件，引导 Agent 在开发与设计中贯彻「**小步快跑，但顺手留门**」原则：既避免只顾眼前造成的近视返工，也警惕为了想象中的需求过度设计（YAGNI）。
+引导 Agent 在开发与设计中贯彻「**小步快跑，但顺手留门**」原则：既避免只顾眼前造成的近视返工，也警惕为了想象中的需求过度设计（YAGNI）。
 
 > 📖 延伸阅读：[详细原理、装与没装对照与大白话指南（docs/GUIDE.md）](./docs/GUIDE.md)
 
