@@ -53,5 +53,5 @@ export function installFarsight(targetDir = parseTarget(process.argv.slice(2))) 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const installed = installFarsight();
-  console.log(`已安装 farsight（远视主义）插件到: ${installed}`);
+  console.log(`已安装 farsight（哈基的远视主义）插件到: ${installed}`);
 }

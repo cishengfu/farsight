@@ -1,6 +1,6 @@
 {
   "name": "farsight",
-  "displayName": "远视主义 · Farsight",
+  "displayName": "哈基的远视主义 · AGY Farsight",
   "version": "0.1.0",
   "logo": "assets/logo.png",
   "description": "克制的长期架构前瞻规则：保持小步快跑，但在每次设计与改动前先看终局，顺手留下低成本高杠杆的扩展门，避免近视返工，也警惕过度设计。",
