@@ -21,6 +21,11 @@
 
 ## 快速安装
 
+> 🤖 **懒人一键安装**：直接把下面这句话发给 Antigravity，让 Agent 替你克隆并装好：
+> ```text
+> 请帮我把 https://github.com/cishengfu/farsight 克隆到本地，并运行 node scripts/install.mjs 完成安装。
+> ```
+
 ```bash
 git clone https://github.com/cishengfu/farsight.git
 cd farsight
@@ -31,11 +36,15 @@ node scripts/install.mjs
 
 安装后可在 Antigravity 的 **Customizations / Plugins** 中看到 **`哈基的远视主义 · AGY Farsight`**，可随时独立开启或停用。
 
-## Antigravity 开源插件家族与联动
+## 🐱 哈基开源插件家族与联动
 
-- [`agy-ctx-guard`](https://github.com/cishengfu/agy-ctx-guard)：哈基的上下文哨兵 · 上下文保护与无缝续接守卫（自动检测并协同 `agy-memory` 提示收口）
-- [`farsight`](https://github.com/cishengfu/farsight)：哈基的远视主义 · 小步快跑但先看终局的架构协作约束（**本项目**，为多阶段架构留白并配合 `agy-memory` / `agy-scratchpad` 接续未竟事项）
-- [`agy-memory`](https://github.com/cishengfu/agy-memory)：哈基秘书 · 跨工作区长期记忆、跨区主题双链与清醒梦体检（与 `agy-scratchpad` 支持条件性双写与遗忘同步清理，向 `agy-pulse` 提供只读摘要）
-- [`agy-pocket`](https://github.com/cishengfu/agy-pocket)：随身哈基米 · U 盘端到端加密便携随身包与借机清痕还原（支持打包同步家族插件配置与数据）
-- [`agy-scratchpad`](https://github.com/cishengfu/agy-scratchpad)：哈基随笔 · 零 Hook 侧边栏灵感暂存本与影子置顶小抄（承接「暂缓项」与延后待办，支持接收 `agy-pulse` 情报转存）
-- [`agy-pulse`](https://github.com/cishengfu/agy-pulse)：哈基信使 · 零 Token 主动情报巡检、永久侧边栏消息流与双模对话（直聊可只读参考 `agy-memory` / `agy-scratchpad` 摘要，严格跳过影子小抄）
+六款插件全部采用「毛绒简笔白猫」视觉与独立数据目录，**零侵入可单独安装**，组合使用时按需自动联动：
+
+| 插件 | 仓库 | 核心定位 | 家族联动亮点 |
+| :--- | :--- | :--- | :--- |
+| **哈基秘书** | [`agy-memory`](https://github.com/cishengfu/agy-memory) | 跨工作区长期记忆、主题 `[[双链]]`、清醒梦体检与多端分片同步 | 记忆核心中枢：与随笔条件联动防走歪，为信使直聊提供只读摘要，被随身哈基米全量加密带走 |
+| **随身哈基米** | [`agy-pocket`](https://github.com/cishengfu/agy-pocket) | U 盘 AES-256-GCM 加密随身包、永久换机与借机零残留清痕还原 | 统一打包同步全家族插件、记忆库、随笔本与哨兵配置，并支持借机增量归巢合并 |
+| **哈基随笔** | [`agy-scratchpad`](https://github.com/cishengfu/agy-scratchpad) | 零 Hook 侧边栏双栏 Markdown 暂存本与影子置顶常驻小抄 | 与哈基秘书条件性双写并只读探测墓碑自动清理，接收哈基信使一键转存情报 |
+| **哈基信使** | [`agy-pulse`](https://github.com/cishengfu/agy-pulse) | 零 Token GitHub 主动情报巡检、永久侧边栏消息流与双模对话 | 消息流不占主会话上下文；直聊可只读参考记忆与随笔摘要（跳过影子小抄），支持一键转存随笔 |
+| **哈基的上下文哨兵** | [`agy-ctx-guard`](https://github.com/cishengfu/agy-ctx-guard) | 零依赖黄金舒适区双标尺 Token 水位监控与三档防降智提醒 | 高水位时自动探测本机是否安装哈基秘书，提示收口沉淀并无缝新开会话交接 |
+| **哈基的远视主义（当前项目）** | [`farsight`](https://github.com/cishengfu/farsight) | 轻量全局架构协作规则：先看终局、小步快跑、低成本顺手留门 | 配合哈基秘书沉淀架构决定，用哈基随笔承接显式标出的「暂缓项与预留门」 |
