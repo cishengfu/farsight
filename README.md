@@ -3,7 +3,7 @@
   <h1>哈基的远视主义 · AGY Farsight</h1>
   <p>Google Antigravity 轻量全局协作规则插件：小步快跑，但顺手留门</p>
   <p>
-    <img src="https://img.shields.io/badge/version-v0.1.0-blue?style=flat-square" alt="version" />
+    <img src="https://img.shields.io/badge/version-v0.1.1-blue?style=flat-square" alt="version" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license" />
     <img src="https://img.shields.io/badge/deps-zero-purple?style=flat-square" alt="zero-deps" />
   </p>
@@ -22,11 +22,21 @@
 
 ## 快速安装
 
-> 🤖 **懒人一键安装**：直接把下面这句话发给 Antigravity，让 Agent 替你克隆并装好：
+### 方式一：AGY Market 一键安装（推荐）
+在 **AGY Market** 侧边栏搜索 `farsight`（哈基的远视主义）一键安装，或运行：
+```bash
+npx --yes github:azwosile/agy-market add https://github.com/cishengfu/farsight
+```
+
+### 方式二：一句话发给 Antigravity AI 自安装
+> 🤖 **懒人一键安装**：直接把下面这句话发给 Antigravity，让 Agent 按 [`INSTALL_AGENT.md`](./INSTALL_AGENT.md) 替你克隆并装好：
 > ```text
-> 请帮我把 https://github.com/cishengfu/farsight 克隆到本地，并运行 node scripts/install.mjs 完成安装。
+> 请阅读 https://github.com/cishengfu/farsight 的 INSTALL_AGENT.md，帮我克隆到本地并完成安装。
 > ```
 
+### 方式三：Windows 双击 `install.bat`（免装 Node.js）或命令行
+- **Windows 双击安装包**：下载或克隆仓库后，直接双击根目录 **`install.bat`**（自动复用 Antigravity 内置 `agy-node`，无需单独安装 Node.js）。
+- **命令行安装**：
 ```bash
 git clone https://github.com/cishengfu/farsight.git
 cd farsight

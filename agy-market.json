@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "pluginRoot": ".",
+  "categories": ["skills-workflows"],
+  "tags": ["antigravity", "farsight", "architecture", "yagni", "rules"],
+  "platforms": ["win32", "darwin", "linux"],
+  "releaseAsset": "farsight.tar.gz"
+}

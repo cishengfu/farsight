@@ -1,9 +1,23 @@
 {
   "name": "farsight",
   "displayName": "哈基的远视主义 · AGY Farsight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "logo": "assets/logo.png",
-  "description": "克制的长期架构前瞻规则：保持小步快跑，但在每次设计与改动前先看终局，顺手留下低成本高杠杆的扩展门，避免近视返工，也警惕过度设计。",
+  "author": {
+    "name": "cishengfu",
+    "url": "https://github.com/cishengfu"
+  },
+  "homepage": "https://github.com/cishengfu/farsight",
+  "repository": "https://github.com/cishengfu/farsight",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "architecture",
+    "yagni",
+    "rules",
+    "workflow"
+  ],
+  "description": "Google Antigravity 克制的长期架构前瞻规则：保持小步快跑，但在每次设计与改动前先看终局，顺手留下低成本高杠杆的扩展门，避免近视返工，也警惕过度设计。",
   "suggestedPrompts": [
     "设计这个功能前，先按远视主义帮我看清终局和需要顺手留的门",
     "检查一下我当前的方案有没有近视写死、或者过度设计的地方",
