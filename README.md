@@ -3,7 +3,7 @@
   <h1>哈基的远视主义 · AGY Farsight</h1>
   <p>Google Antigravity 轻量全局协作规则插件：小步快跑，但顺手留门</p>
   <p>
-    <img src="https://img.shields.io/badge/version-v0.1.2-blue?style=flat-square" alt="version" />
+    <img src="https://img.shields.io/badge/version-v0.1.3-blue?style=flat-square" alt="version" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license" />
     <img src="https://img.shields.io/badge/deps-zero-purple?style=flat-square" alt="zero-deps" />
   </p>
@@ -19,6 +19,7 @@
 2. **低成本顺手留门，绝不提前写未来代码**：在零/极低成本处打好地基（数据与代码分离、路径/协议/字段留扩展位、测试与文档默认可脱敏复用），严禁提前编写未证实的重抽象；
 3. **显式标明「留了哪扇门 / 暂缓了什么」**：在方案或收口汇报中用 1–2 行写清刻意不做的范围与预留扩展位，方便跨会话无缝接续；
 4. **增量演进必复核旧上限**：向已有模块叠加新区块、加长字段或拓展容量（如注入预算、列表上限、缓存/阈值）时，顺手核验外层总上限与联动告警是否仍然匹配。
+5. **排查与改动既有机制必溯源全链路**：排查异常、对比原版/既有行为或修改/拆除已有约束（锁、门禁、开关、配置、物理运行环境）时，严禁只凭局部数值或单点指标下结论，必须把上游前置条件、完整生效链路与历次改动拉通核对，并先讲清对非目标场景的副作用。
 
 ## 快速安装
 
