@@ -173,3 +173,13 @@ for (const mode of ['node', 'agy-cmd', 'missing']) {
     assert.equal(logged.cwd, root);
   });
 }
+
+test('常驻规则 rules/AGENTS.md 守住字数预算上限且保留全部 5 条核心条款', () => {
+  const raw = fs.readFileSync(path.join(source, 'rules', 'AGENTS.md'), 'utf8');
+  const normalized = raw.replace(/\r\n/g, '\n');
+  assert.ok(normalized.length <= 550, `常驻规则字符数 ${normalized.length} 超过预算上限 550`);
+  assert.match(normalized, /触发边界/);
+  for (const n of ['1.', '2.', '3.', '4.', '5.']) {
+    assert.ok(normalized.includes(`**${n} `), `缺少第 ${n} 条核心规则`);
+  }
+});
