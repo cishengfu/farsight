@@ -108,6 +108,43 @@ test('CLI 缺失源文件时保留目标，补全后可复制嵌套资源并支�
   assert.equal(fs.readFileSync(path.join(target, 'assets', 'nested', 'note.txt'), 'utf8'), '资源');
 });
 
+test('CLI 两种 --target 写法均保留路径里的空格和等号，只写指定目录', (t) => {
+  const root = sandbox(t);
+  for (const [dir, args] of [
+    ['插件 A=1', ['--target', '插件 A=1']],
+    ['插件 B=2', ['--target=插件 B=2']],
+  ]) {
+    const result = installCli(installer, root, args);
+    assert.equal(result.status, 0, result.stderr);
+    const rules = path.join('rules', 'AGENTS.md');
+    assert.deepEqual(fs.readFileSync(path.join(root, dir, rules)), fs.readFileSync(path.join(source, rules)));
+  }
+  assert.deepEqual(fs.readdirSync(root).sort(), ['插件 A=1', '插件 B=2']);
+});
+
+test('CLI 空值、重复目标和未知参数均在写入指定目录或默认目录前拒绝', (t) => {
+  const root = sandbox(t);
+  const fallback = path.join(root, '.gemini', 'config', 'plugins', 'farsight');
+  const marker = '{"name":"farsight","version":"old"}';
+  fs.mkdirSync(fallback, { recursive: true });
+  fs.writeFileSync(path.join(fallback, 'plugin.json'), marker);
+  for (const args of [
+    ['--target', ''], ['--target='], ['--target', '  '], ['--target=  '],
+    ['--target', '--unknown'], ['--target', '-x'],
+    ['--target', 'A', '--target', 'B'], ['--target=A', '--target=B'],
+    ['--target', 'A', '--target=B'], ['--target=A', '--target', 'B'],
+    ['--target-root', 'A'], ['A'], ['--unknown', '--target=A'],
+    ['--target', 'A', '--unknown'], ['--target=A', 'B'],
+  ]) {
+    const result = installCli(installer, root, args);
+    assert.equal(result.status, 1, JSON.stringify(args));
+    assert.match(result.stderr, /--target/);
+    assert.deepEqual(fs.readdirSync(root), ['.gemini']);
+    assert.deepEqual(fs.readdirSync(fallback), ['plugin.json']);
+    assert.equal(fs.readFileSync(path.join(fallback, 'plugin.json'), 'utf8'), marker);
+  }
+});
+
 test('首次安装中断后保留有效清单，可重试完成', (t) => {
   const root = sandbox(t);
   const target = path.join(root, '插件');

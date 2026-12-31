@@ -6,12 +6,19 @@ import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** 解析可选 --target 参数。 */
+/** 仅无参数时使用默认安装目录。 */
 function parseTarget(argv) {
-  const index = argv.indexOf('--target');
-  if (index < 0) return path.join(os.homedir(), '.gemini', 'config', 'plugins', 'farsight');
-  const value = argv[index + 1];
-  if (!value?.trim() || value.startsWith('--')) throw new Error('--target 缺少安装路径。');
+  if (!argv.length) return path.join(os.homedir(), '.gemini', 'config', 'plugins', 'farsight');
+  let value;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg !== '--target' && !arg.startsWith('--target=')) {
+      throw new Error('未知安装参数，仅支持 --target <目录> 或 --target=<目录>。');
+    }
+    if (value !== undefined) throw new Error('--target 不能重复指定。');
+    value = arg === '--target' ? argv[++i] : arg.slice('--target='.length);
+    if (!value?.trim() || value.startsWith('-')) throw new Error('--target 缺少安装路径。');
+  }
   return resolveInstallPath(value);
 }
 
